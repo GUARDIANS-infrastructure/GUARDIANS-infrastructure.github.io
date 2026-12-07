@@ -10,7 +10,7 @@ Use this path if you are comfortable with Git and can run the site locally.
 
 1. Clone the repository if needed, then create a feature branch from the latest `origin/develop` (see [Branch and release workflow](#branch-and-release-workflow)).
 2. Run `pnpm install` if dependencies are not installed.
-3. Copy an existing Markdown file from the matching `src/content/...` directory. For the outputs archive, use the [spreadsheet workflow](#outputs-and-engagements).
+3. Copy an existing Markdown file from the matching `src/content/...` directory. For the outputs archive, use the [spreadsheet workflow](#updating-news-and-outputs).
 4. Rename the file using a short lowercase slug, for example `new-tool-name.md`.
 5. Edit only the frontmatter between the opening and closing `---` lines.
 6. Use controlled vocabulary values exactly as listed in this guide or in `src/data/vocabularies.ts`.
@@ -56,13 +56,13 @@ Use `feature branch` → `develop` → `main` for content, code, and documentati
 - Activity items: `src/content/activity/`
 - Catalogue items: `src/content/catalogue/`
 - Partner contribution cards: `src/content/partner-contributions/`
-- Outputs and engagements: `src/content/outputs/archive.md` (generated from the [outputs spreadsheet](#outputs-and-engagements))
+- News & outputs: `src/content/outputs/archive.md` (generated from the [outputs spreadsheet](#updating-news-and-outputs))
 
 Activity, catalogue and partner contribution items each have one Markdown file. These files use frontmatter only. The outputs archive stores all spreadsheet rows in one generated Markdown file.
 
-## Outputs and Engagements
+## Updating news and outputs
 
-The Outputs and engagements page at `/about/outputs` archives presentations, posters, reports, publications and related public activities. Keep the spreadsheet as the source of truth and make corrections there before running the importer.
+The News & outputs page at `/news-outputs` archives presentations, posters, reports, publications, news and related public activities. Keep the spreadsheet as the source of truth and make corrections there before running the importer.
 
 ### Spreadsheet specification
 
@@ -105,7 +105,7 @@ For a Google Sheet that can be downloaded without signing in, pass its regular s
 python scripts/import_outputs.py "https://docs.google.com/spreadsheets/d/SHEET_ID/edit" --sheet "Outputs"
 ```
 
-Review `git diff -- src/content/outputs/archive.md` for updates and removals, run `pnpm build`, and preview `/about/outputs` with `pnpm dev`. Commit the generated archive and follow the [branch and release workflow](#branch-and-release-workflow). Keep the working spreadsheet in its agreed storage location.
+Review `git diff -- src/content/outputs/archive.md` for updates and removals, run `pnpm build`, and preview `/news-outputs` with `pnpm dev`. Commit the generated archive and follow the [branch and release workflow](#branch-and-release-workflow). Keep the working spreadsheet in its agreed storage location.
 
 ## Activity Items
 

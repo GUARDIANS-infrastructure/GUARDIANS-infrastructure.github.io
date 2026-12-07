@@ -91,7 +91,7 @@ const activityItems = (await getCollection("activity"))
         <span class="eyebrow">{homeContent.activity.eyebrow}</span>
         <h2 class="section-title">{homeContent.activity.title}</h2>
       </div>
-      <a class="card__link" href={withBase("/about/outputs")}>Browse outputs and engagements</a>
+      <a class="card__link" href={withBase("/news-outputs")}>Browse news &amp; outputs</a>
     </div>
     <div class="grid grid-3">
       {activityItems.map((item) => (
