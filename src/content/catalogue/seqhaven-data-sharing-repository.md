@@ -21,6 +21,6 @@ intendedUsers:
   - Data stewards and custodians
 partnerContributions:
   - genomic-data-commons
-href: mailto:dac@qimrb.edu.au
+href: https://www.qimrb.edu.au/seqhaven 
 featured: true
 ---
