@@ -5,4 +5,7 @@ export default defineConfig({
   integrations: [preact()],
   output: "static",
   base: "/",
+  redirects: {
+    "/about/outputs": "/news-outputs",
+  },
 });
