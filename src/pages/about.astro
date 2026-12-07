@@ -16,6 +16,7 @@ const hrefFor = (href: string) => href.startsWith("/") ? withBase(href) : href;
     <span class="eyebrow">{aboutContent.header.eyebrow}</span>
     <h1>{aboutContent.header.title}</h1>
     <p>{aboutContent.header.intro}</p>
+    <a class="card__link" href={withBase("/about/outputs")}>Browse outputs and engagements</a>
   </section>
 
   <section class="section section-card stack-md">

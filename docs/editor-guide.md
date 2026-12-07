@@ -6,6 +6,7 @@ This site is an Astro project. Most day-to-day edits are content or data changes
 
 - `src/content/activity/`: homepage activity cards. Add one Markdown file per activity item.
 - `src/content/catalogue/`: services and resources catalogue entries. Add one Markdown file per catalogue item.
+- `src/content/outputs/archive.md`: generated archive displayed at `/about/outputs`. Update it from the [outputs spreadsheet](content-contribution-guide.md#outputs-and-engagements).
 - `src/content/partner-contributions/`: partner contribution cards. Add one Markdown file per partner project.
 - `src/data/home.ts`: homepage section headings, introductory copy, and CTA labels.
 - `src/data/about.ts`: About page copy and related links.

@@ -10,7 +10,7 @@ Use this path if you are comfortable with Git and can run the site locally.
 
 1. Clone the repository if needed, then create a feature branch from the latest `origin/develop` (see [Branch and release workflow](#branch-and-release-workflow)).
 2. Run `pnpm install` if dependencies are not installed.
-3. Copy an existing Markdown file from the matching `src/content/...` directory.
+3. Copy an existing Markdown file from the matching `src/content/...` directory. For the outputs archive, use the [spreadsheet workflow](#outputs-and-engagements).
 4. Rename the file using a short lowercase slug, for example `new-tool-name.md`.
 5. Edit only the frontmatter between the opening and closing `---` lines.
 6. Use controlled vocabulary values exactly as listed in this guide or in `src/data/vocabularies.ts`.
@@ -56,8 +56,56 @@ Use `feature branch` → `develop` → `main` for content, code, and documentati
 - Activity items: `src/content/activity/`
 - Catalogue items: `src/content/catalogue/`
 - Partner contribution cards: `src/content/partner-contributions/`
+- Outputs and engagements: `src/content/outputs/archive.md` (generated from the [outputs spreadsheet](#outputs-and-engagements))
 
-Each item is one Markdown file. These files currently use frontmatter only; no body text is required below the closing `---`.
+Activity, catalogue and partner contribution items each have one Markdown file. These files use frontmatter only. The outputs archive stores all spreadsheet rows in one generated Markdown file.
+
+## Outputs and Engagements
+
+The Outputs and engagements page at `/about/outputs` archives presentations, posters, reports, publications and related public activities. Keep the spreadsheet as the source of truth and make corrections there before running the importer.
+
+### Spreadsheet specification
+
+The initial workbook uses the following seven headers in row 1. Keep all seven headers even when some columns contain no data. Column order can change. Use one row per output or engagement, and keep the worksheet to material ready for the public website. The importer reads the first worksheet by default. To use another tab, pass `--sheet` with its exact name.
+
+| Header                        | Cell required | Convention                                                                                                                                             |
+| ----------------------------- | ------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `date`                        | Yes           | Use a spreadsheet date without a time, or literal text in `YYYY-MM-DD` format. Use the start date for a multi-day engagement.                          |
+| `title`                       | Yes           | Use the public title as plain text.                                                                                                                    |
+| `type`                        | Yes           | Reuse existing labels such as `conference presentation`, `invited presentation`, `poster`, `report`, `paper`, `webinar` or `news item` where they fit. |
+| `event / publisher / journal` | No            | Give the event, publisher or journal name as it should appear on the site.                                                                             |
+| `where`                       | No            | Give the location or `online` if applicable.                                                                                                           |
+| `authors/presenters`          | No            | List names in credit order as plain text. Use commas between names.                                                                                    |
+| `link`                        | No            | Use one public `https://` or `http://` URL. A cell hyperlink is supported. URLs entered as plain text travel reliably between Excel and Google Sheets. |
+
+Use literal values and unmerged cells. Blank rows and additional columns are ignored. Hidden or filtered rows in the selected worksheet are still imported. Whitespace is trimmed and repeated whitespace is collapsed. Optional cells can be left blank.
+
+The importer identifies duplicate rows by the combination of `date`, `title`, `type`, and `event / publisher / journal` after normalising whitespace and case. It reports duplicate rows and invalid cells before writing. The archive is regenerated from the complete worksheet, so edited rows replace earlier values and deleted rows disappear. Reordering rows or reimporting the same content produces the same file. Items on the same date sort by title, type and venue.
+
+### Update the archive
+
+From the repository root, install the import dependency once in a Python virtual environment. The Astro build uses the generated Markdown and requires no Python setup.
+
+```bash
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r scripts/requirements-outputs.txt
+```
+
+Validate with `--dry-run`, then run the same command without it to write the archive.
+
+```bash
+python scripts/import_outputs.py "Items to be included in the GUARDIANS website.xlsx" --dry-run
+python scripts/import_outputs.py "Items to be included in the GUARDIANS website.xlsx"
+```
+
+For a Google Sheet that can be downloaded without signing in, pass its regular sharing URL. The importer downloads the workbook as Excel. The `gid` in the URL does not select the tab, so use `--sheet` as needed. For a restricted Google Sheet, use **File → Download → Microsoft Excel (.xlsx)** and import the downloaded copy.
+
+```bash
+python scripts/import_outputs.py "https://docs.google.com/spreadsheets/d/SHEET_ID/edit" --sheet "Outputs"
+```
+
+Review `git diff -- src/content/outputs/archive.md` for updates and removals, run `pnpm build`, and preview `/about/outputs` with `pnpm dev`. Commit the generated archive and follow the [branch and release workflow](#branch-and-release-workflow). Keep the working spreadsheet in its agreed storage location.
 
 ## Activity Items
 
