@@ -43,6 +43,27 @@ const activity = defineCollection({
   }),
 });
 
+const outputs = defineCollection({
+  type: "content",
+  schema: z.object({
+    outputs: z.array(
+      z.object({
+        date: z.string().date(),
+        title: z.string().min(1),
+        type: z.string().min(1),
+        venue: z.string().optional(),
+        location: z.string().optional(),
+        contributors: z.string().optional(),
+        href: z
+          .string()
+          .url()
+          .regex(/^https?:\/\//i)
+          .optional(),
+      }),
+    ),
+  }),
+});
+
 const partnerContributions = defineCollection({
   type: "content",
   schema: z.object({
@@ -57,4 +78,9 @@ const partnerContributions = defineCollection({
   }),
 });
 
-export const collections = { activity, catalogue, "partner-contributions": partnerContributions };
+export const collections = {
+  activity,
+  catalogue,
+  outputs,
+  "partner-contributions": partnerContributions,
+};

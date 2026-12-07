@@ -1,0 +1,131 @@
+---
+import { getEntry } from "astro:content";
+import MainLayout from "../layouts/MainLayout.astro";
+
+const archive = await getEntry("outputs", "archive");
+const outputs = archive?.data.outputs ?? [];
+const byYear = new Map<string, (typeof outputs)[number][]>();
+for (const output of outputs) {
+  const year = output.date.slice(0, 4);
+  const group = byYear.get(year);
+  if (group) group.push(output);
+  else byYear.set(year, [output]);
+}
+
+const formatDate = new Intl.DateTimeFormat("en-AU", {
+  day: "numeric",
+  month: "short",
+  timeZone: "UTC",
+});
+const title = "News & outputs";
+const description =
+  "News, interviews, presentations, posters, reports, publications and other public activities from GUARDIANS and related initiatives.";
+---
+
+<MainLayout title={title} description={description} pathname={Astro.url.pathname}>
+  <header class="page-header stack-md">
+    <h1>{title}</h1>
+    <p>{description}</p>
+    {byYear.size > 1 && (
+      <nav class="year-links" aria-label="Browse outputs by year">
+        {[...byYear.keys()].map((year) => <a href={`#year-${year}`}>{year}</a>)}
+      </nav>
+    )}
+  </header>
+
+  {byYear.size === 0 && <p class="section section-card">No news or outputs have been listed yet.</p>}
+  {[...byYear].map(([year, entries]) => (
+    <section class="section section-card output-year" aria-labelledby={`year-${year}`}>
+      <h2 class="section-title" id={`year-${year}`} tabindex="-1">{year}</h2>
+      <ol class="output-list" role="list">
+        {entries.map((output) => (
+          <li>
+            <time datetime={output.date}>{formatDate.format(new Date(output.date))}</time>
+            <div class="output-entry">
+              <h3>{output.href ? <a href={output.href}>{output.title}</a> : output.title}</h3>
+              <p>{[output.type, output.venue, output.location].filter(Boolean).join(" · ")}</p>
+              {output.contributors && (
+                <details>
+                  <summary>Authors and presenters</summary>
+                  <p>{output.contributors}</p>
+                </details>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
+</MainLayout>
+
+<style>
+  .page-header p {
+    margin: 0;
+  }
+
+  .year-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .output-year h2 {
+    scroll-margin-top: 9rem;
+  }
+
+  .output-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .output-list li {
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: 1rem;
+    border-top: 1px solid var(--line);
+    padding: 0.75rem 0;
+  }
+
+  .output-list li:last-child {
+    padding-bottom: 0;
+  }
+
+  .output-entry {
+    overflow-wrap: anywhere;
+  }
+
+  .output-entry h3 {
+    font-size: 1rem;
+    margin: 0;
+  }
+
+  .output-entry p,
+  .output-list time,
+  .output-entry summary {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 720px) {
+    .output-year h2 {
+      scroll-margin-top: 15rem;
+    }
+  }
+
+  .output-entry p {
+    margin: 0;
+  }
+
+  .output-entry summary {
+    cursor: pointer;
+    width: fit-content;
+  }
+
+  @media (max-width: 540px) {
+    .output-list li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.15rem;
+    }
+  }
+</style>
