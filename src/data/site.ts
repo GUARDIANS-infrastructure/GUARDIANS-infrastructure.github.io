@@ -37,7 +37,7 @@ export const site = {
       },
       ", ",
       {
-        text: "Children’s Cancer Institute Australia",
+        text: "Children’s Cancer Institute Australia at Minderoo Children’s Comprehensive Cancer Centre",
         href: "https://www.ccia.org.au/",
       },
       ", ",
