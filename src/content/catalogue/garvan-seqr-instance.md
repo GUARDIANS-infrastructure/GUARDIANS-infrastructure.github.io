@@ -21,6 +21,6 @@ intendedUsers:
   - Clinician researchers
 partnerContributions:
   - scalable-open-connected-genomics-infrastructure
-href: https://populationgenomics.org.au/cardinal/
+href: https://populationgenomics.org.au/resources/cardinal 
 featured: true
 ---
